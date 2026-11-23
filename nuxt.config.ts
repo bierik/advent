@@ -9,6 +9,7 @@ export default defineNuxtConfig({
   fonts: {
     families: [
       { name: 'Imperial Script', provider: 'google', global: true },
+      { name: 'Quicksand', provider: 'google', global: true },
     ],
   }
 })

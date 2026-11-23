@@ -1,15 +1,22 @@
 <template>
   <div
-    style="font-family: Imperial Script"
-    class="relative flex items-center justify-center text-orange-400 aspect-square doorframe perspective-midrange"
+    class="relative flex items-center justify-center aspect-square doorframe perspective-midrange ring-2 ring-red-950 text-white"
     @click="isOpen = !isOpen"
   >
     gugus
     <div
-      class="door bg-contain flex items-center justify-center text-6xl absolute inset-0 origin-left"
+      class="door-wrapper absolute inset-0 origin-left rounded-xs transform-3d"
+      style="background-color: #2c0109"
       :class="{ 'open z-10': isOpen }"
     >
-      {{ day }}
+      <div
+        class="door absolute inset-0 bg-contain flex items-center justify-center text-7xl text-white text-shadow-md shadow-[inset_0_0_70px_black] backface-hidden font-[Imperial_Script] border border-red-950"
+      >
+        {{ day }}
+      </div>
+      <div
+        class="absolute inset-0 bg-gray-950 flex items-center justify-center backface-hidden transform-[rotateY(180deg)]"
+      />
     </div>
   </div>
 </template>
@@ -27,8 +34,17 @@ defineProps({
   background-image: url("~/assets/images/door.png");
 }
 
-.door.open {
-  animation: struggle-open 4s ease-in-out forwards;
+.door-wrapper.open {
+  animation: open 2s ease-in-out forwards;
+}
+
+@keyframes open {
+  0% {
+    transform: rotateY(0);
+  }
+  100% {
+    transform: rotateY(-150deg);
+  }
 }
 
 @keyframes struggle-open {
