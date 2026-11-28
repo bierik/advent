@@ -4,6 +4,7 @@ export default defineNuxtConfig({
   modules: ['@nuxt/eslint', '@nuxt/fonts', '@nuxt/icon/module'],
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
+  ssr: false,
   css: ['~/assets/css/main.css'],
   vite: { plugins: [tailwindcss()] },
   fonts: {
