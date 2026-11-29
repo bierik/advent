@@ -14,7 +14,7 @@
       >
         <slot name="day" />
       </div>
-      <img class="absolute" src="~/assets/images/ribbon.svg" />
+      <img class="absolute top-3" src="~/assets/images/ribbon.svg" />
     </div>
   </div>
 </template>

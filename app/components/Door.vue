@@ -2,13 +2,9 @@
   <LockedDoor v-if="isLocked">
     <template #day>{{ day }}</template>
   </LockedDoor>
-
-  <SimpleDoor
-    v-else
-    :is-open="storage.isOpen"
-    @toggled="storage.isOpen = !storage.isOpen"
-  >
+  <SimpleDoor v-else>
     <template #day>{{ day }}</template>
+    <template #behind>{{ present }}</template>
   </SimpleDoor>
 </template>
 
@@ -24,19 +20,23 @@ const props = defineProps({
     type: Function,
     default: null,
   },
+  now: {
+    type: Date,
+    required: true,
+  },
+  present: {
+    type: String,
+    required: true,
+  },
 });
 
 const storage = useStorage(`storage__${props.day}`, {
   challengeBeaten: false,
-  isOpen: false,
 });
-
-// const now = useNow({ interval: 1000 });
-const now = ref(new Date(2026, 11, 9));
 
 const isDayLocked = computed(() => {
   const unlockDate = new Date(2026, 11, props.day);
-  return now.value < unlockDate;
+  return props.now < unlockDate;
 });
 
 const hasChallenge = computed(() => props.challenge !== null);
@@ -45,7 +45,6 @@ const challengeBeaten = computed(() => props.challenge?.() === true);
 watch(
   challengeBeaten,
   (beaten) => {
-    console.log(beaten);
     if (beaten) {
       storage.value.challengeBeaten = true;
     }

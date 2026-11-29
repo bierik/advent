@@ -1,9 +1,11 @@
 <template>
   <div
-    class="relative flex items-center justify-center aspect-square doorframe perspective-midrange ring-2 ring-red-950 text-white"
+    class="relative flex items-center justify-center aspect-square doorframe perspective-midrange ring-2 ring-red-950 text-white bg-gray-950"
     @click="toggle"
   >
-    <slot name="behind" />
+    <div class="p-4 text-xs">
+      <slot name="behind" />
+    </div>
     <div
       ref="doorWrapper"
       class="door-wrapper absolute inset-0 origin-left rounded-xs transform-3d"
@@ -15,7 +17,7 @@
         <slot name="day" />
       </div>
       <div
-        class="absolute inset-0 bg-gray-950 flex items-center justify-center backface-hidden transform-[rotateY(180deg)]"
+        class="absolute inset-0 bg-black flex items-center justify-center backface-hidden transform-[rotateY(180deg)]"
       />
     </div>
   </div>
@@ -25,10 +27,6 @@
 import { useAnimate } from "@vueuse/core";
 
 const doorWrapper = useTemplateRef("doorWrapper");
-
-const { isOpen } = defineProps({
-  isOpen: { type: Boolean, required: true },
-});
 
 const emit = defineEmits(["toggled"]);
 

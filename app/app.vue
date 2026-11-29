@@ -5,7 +5,7 @@
   />
 
   <div
-    class="pt-40 pb-10 text-white flex items-center flex-col gap-4 font-[Quicksand]"
+    class="pt-40 pb-10 text-white flex items-center flex-col gap-4 font-[Quicksand] px-4"
   >
     <span class="text-4xl">
       {{ useDateFormat(now, "DD.MM.YYYY") }}
@@ -15,9 +15,16 @@
       Schöni Wiehnachte mini Muus ❤️
     </span>
 
-    <span v-else-if="hasChallenge" ref="challengeText" class="text-md">
+    <span
+      v-else-if="hasChallenge"
+      ref="challengeText"
+      class="text-md"
+      @click="handleChallengeClick"
+    >
       {{ challengeText }}
     </span>
+    <input v-if="debug" v-model="nowBindValue" type="date" />
+    <button v-if="debug" @click="state = null">reset</button>
   </div>
 
   <div class="grid grid-cols-2 gap-4 px-4 pb-20">
@@ -27,6 +34,8 @@
       :day="index + 1"
       :challenge="day.challenge"
       :challenge-text="day.challengeText"
+      :now="now"
+      :present="day.present"
     />
   </div>
   <Snowfall />
@@ -44,103 +53,170 @@ import {
   usePreferredLanguages,
   onLongPress,
   usePreferredDark,
+  useUrlSearchParams,
+  useStorage,
+  useFileDialog,
 } from "@vueuse/core";
 
-// const now = useNow({ interval: 1000 });
-const now = ref(new Date(2026, 11, 9));
+import useOnCopy from "@/composables/useOnCopy";
 
 const challengeTextRef = useTemplateRef("challengeText");
-
 const { isOnline } = useNetwork();
 const { charging } = useBattery();
 const visibility = useDocumentVisibility();
 const { isSwiping, direction, lengthX } = useSwipe(challengeTextRef);
-const copied = ref(false);
+const copied = useOnCopy();
 const { arrivedState } = useWindowScroll();
 const languages = usePreferredLanguages();
 const longPressed = shallowRef(false);
 const isDark = usePreferredDark();
+const { debug } = useUrlSearchParams();
+const state = useStorage();
+const { files, open: openFileDialog } = useFileDialog();
+
 onLongPress(challengeTextRef, () => (longPressed.value = true), {
   delay: 10000,
+});
+
+const now = debug ? ref(new Date()) : useNow({ interval: 1000 });
+const nowBindValue = computed({
+  get: () => useDateFormat(now.value, "YYYY-MM-DD").value,
+  set: (v) => (now.value = new Date(v + "T00:00:00")),
 });
 
 const isChristmasDay = computed(() => {
   const date = now.value;
   return (
-    date.getDate() === 25 &&
+    date.getDate() === 24 &&
     date.getMonth() === 11 &&
     date.getFullYear() === 2026
   );
 });
 
-function onCopy() {
-  copied.value = true;
+const uploadedFileNames = computed(() => {
+  return Array.from(files.value || [])
+    .map((f) => f.name)
+    .map((f) => f.split(".")[0]);
+});
+
+const hasCorrectUploadedFile = computed(() =>
+  uploadedFileNames.value.includes("lieblieb"),
+);
+
+function handleChallengeClick() {
+  if (challengeIdentifier.value === "love") {
+    openFileDialog({ multiple: false });
+  }
 }
-
-onMounted(() => {
-  document.addEventListener("copy", onCopy);
-});
-
-onUnmounted(() => {
-  document.removeEventListener("copy", onCopy);
-});
 
 const days = [
   {
     challenge: () => !isOnline.value,
-    challengeText: "Hüt bruchsch gloub nid viu Empfang.",
+    challengeText: "Hüt isch irgendwie dr Empfang nid so guet.",
+    present:
+      "I ha kört du hesch mega gärn Troche(n)blüemli. Gang doch mau dert ga luege wo dr Jose nie würd häre cho.",
+  },
+  {
+    present:
+      "I ha no öppis angers schöns ufem Zibelemärit für di gfunde. I dänke i ha o chli fröid dranne.",
   },
   {
     challenge: () => charging.value,
-    challengeText: "Hüt bruchsch gloub chli meh Energie.",
+    challengeText: "Ahh, hüt füeli mi so usbrönnt u energielos.",
+    present:
+      "I finges sooo sooo schöön wie du duesch hägle. Es macht richtig fröid weni di gse.",
   },
   {
-    challenge: () => visibility.value === "hidden",
-    challengeText: "Hüt bruchsch gloub chli meh Energie.",
+    present:
+      "I möcht di gärn zunere Pizza vom A'Amico ilade. Bruch das eifach aus Guetschin,",
+  },
+  {
+    present: "I gumpe über mi Schatte u mir gö ines Reisebüro für schöni Ferie",
+  },
+  {
+    challenge: () => {
+      return visibility.value === "hidden";
+    },
+    challengeText: "Gang doch mau öppis angers ga luege u chum wider.",
+    present: "Hüt dueni mau so richtig dis Rüggi pickle.",
+  },
+  {
+    present: "",
   },
   {
     challenge: () =>
       isSwiping.value && direction.value === "left" && lengthX.value >= 200,
-    challengeText: "Hüt bruchsch gloub chli meh Energie.",
+    challengeText: "Hüt brucheni gloub e Striichuiheit.",
+    present: "I möcht dir gärn e umfangriichi Fuessesmassage schänke.",
+  },
+  {
+    present: "",
   },
   {
     challenge: () => copied.value,
-    challengeText: "Hüt bruchsch gloub chli meh Energie.",
+    challengeText: "Nid immer ds Rad nöi erfinde. Me cha o mau sache übernä.",
+    present: "",
+  },
+  {
+    present: "",
+  },
+  {
+    present: "",
   },
   {
     challenge: () => arrivedState.bottom,
-    challengeText: "Hüt bruchsch gloub chli meh Energie.",
+    challengeText: "Hee, nid ga spienzle.",
+    present: "",
+  },
+  {
+    present: "",
+  },
+  {
+    present: "",
   },
   {
     challenge: () => languages.value.includes("is"),
-    challengeText: "Hüt bruchsch gloub chli meh Energie.",
+    challengeText:
+      "Soo schöön gsi ds Islandi. Aber d lüt rede dert chli komisch.",
+    present: "",
+  },
+  {
+    present: "",
+  },
+  {
+    present: "",
   },
   {
     challenge: () => longPressed.value,
-    challengeText: "Hüt bruchsch gloub chli meh Energie.",
+    challengeText: "Irgendwie bini so verspannt. Es Massagi wär mega lieb.",
+    present: "",
   },
   {
     challenge: () => isDark.value,
-    challengeText: "Hüt bruchsch gloub chli meh Energie.",
+    challengeText: "Ahhh ahhh, dr Laser!!",
+    present: "",
   },
-  {},
-  {},
-  {},
-  {},
-  {},
-  {},
-  {},
-  {},
-  {},
-  {},
-  {},
-  {},
-  {},
-  {},
-  {},
+  {
+    present: "",
+  },
+  {
+    present: "",
+  },
+  {
+    challenge: () => hasCorrectUploadedFile.value,
+    challengeText: "Lieb lieb, Liebesbewiis.",
+    identifier: "love",
+    present: "",
+  },
+  {
+    present: "",
+  },
 ];
+
+console.assert(days.length === 24);
 
 const todayChallenge = computed(() => days[now.value.getDate() - 1]);
 const challengeText = computed(() => todayChallenge.value?.challengeText);
+const challengeIdentifier = computed(() => todayChallenge.value?.identifier);
 const hasChallenge = computed(() => !!todayChallenge.value?.challenge);
 </script>
