@@ -12,5 +12,13 @@ export default defineNuxtConfig({
       { name: 'Imperial Script', provider: 'google', global: true },
       { name: 'Quicksand', provider: 'google', global: true },
     ],
+  },
+  app: {
+    baseURL: '/advent/'
+  },
+  nitro: {
+    output: {
+      publicDir: 'docs'
+    }
   }
 })
