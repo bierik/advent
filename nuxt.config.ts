@@ -14,7 +14,8 @@ export default defineNuxtConfig({
     ],
   },
   app: {
-    baseURL: '/advent/'
+    baseURL: '/advent/',
+    buildAssetsDir: 'assets/'
   },
   nitro: {
     output: {
