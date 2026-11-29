@@ -43,9 +43,9 @@ const hasChallenge = computed(() => props.challenge !== null);
 const challengeBeaten = computed(() => props.challenge?.() === true);
 
 watch(
-  challengeBeaten,
-  (beaten) => {
-    if (beaten) {
+  [challengeBeaten, isDayLocked],
+  ([beaten, isDayLocked]) => {
+    if (beaten && !isDayLocked) {
       storage.value.challengeBeaten = true;
     }
   },
