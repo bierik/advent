@@ -141,13 +141,13 @@ const days = [
     present: "Hüt dueni mau so richtig dis Rüggi pickle.",
   },
   {
-    present: "",
-  },
-  {
     challenge: () =>
       isSwiping.value && direction.value === "left" && lengthX.value >= 200,
     challengeText: "Hüt brucheni gloub e Striichuiheit.",
     present: "I möcht dir gärn e umfangriichi Fuessesmassage schänke.",
+  },
+  {
+    present: "",
   },
   {
     present: "",
