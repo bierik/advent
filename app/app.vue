@@ -147,15 +147,16 @@ const days = [
     present: "I möcht dir gärn e umfangriichi Fuessesmassage schänke.",
   },
   {
-    present: "",
+    present: "Viiu viiu Spass bim Schnöiggele Müsli",
   },
   {
-    present: "",
+    present: "I bringe mau nachem Dungeon es Hans im Glücki mit",
   },
   {
     challenge: () => copied.value,
     challengeText: "Nid immer ds Rad nöi erfinde. Me cha o mau sache übernä.",
-    present: "",
+    present:
+      "I möcht mir dir zäme wider mau e Escape Room mache, so wie mir üs hei glert kenne u liebe.",
   },
   {
     present: "",
@@ -172,7 +173,7 @@ const days = [
     present: "",
   },
   {
-    present: "",
+    present: "Ab hüt schänki dir SICHER keis Ching",
   },
   {
     challenge: () => languages.value.includes("is"),
