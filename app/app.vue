@@ -159,18 +159,18 @@ const days = [
       "I möcht mir dir zäme wider mau e Escape Room mache, so wie mir üs hei glert kenne u liebe.",
   },
   {
-    present: "",
+    present: "I möchti gärn dr Güeziteig bistüüre.",
   },
   {
-    present: "",
+    present: "Sehr gärn möchti mit dir im Rägewäud es zwöits unvergässlechs Erläbnis ha.",
   },
   {
     challenge: () => arrivedState.bottom,
     challengeText: "Hee, nid ga spienzle.",
-    present: "",
+    present: "Du heschder vo mir es Panda Främsi verdient.",
   },
   {
-    present: "",
+    present: "Sehr gärn möchti di ufenes Cinnamon Bun und es Käfeli ilade.",
   },
   {
     present: "Ab hüt schänki dir SICHER keis Ching",
@@ -179,26 +179,26 @@ const days = [
     challenge: () => languages.value.includes("is"),
     challengeText:
       "Soo schöön gsi ds Islandi. Aber d lüt rede dert chli komisch.",
-    present: "",
+    present: "Hie öppis für di Lieblingslade.",
   },
   {
-    present: "",
+    present: "Hockemer mau zäme u luege fürnes Läptöpli für (es Framewörkli vilech?)",
   },
   {
-    present: "",
+    present: "Dasde nid immer uf mi agwise bisch wede es Främsi bruchsch.",
   },
   {
     challenge: () => longPressed.value,
     challengeText: "Irgendwie bini so verspannt. Es Massagi wär mega lieb.",
-    present: "",
+    present: "Apropos verspannt, wie wärs mitere Massage.",
   },
   {
     challenge: () => isDark.value,
     challengeText: "Ahhh ahhh, dr Laser!!",
-    present: "",
+    present: "Wüu du ja dr Laser so gärn hesch, würdi gärn mit dir chli id Sunne use. I würd mi de drum kümmere dasmer öppis kuuls chöi mache im Schneei.",
   },
   {
-    present: "",
+    present: "Du hesch bi mir es Zmorge im Becki ds guet.",
   },
   {
     present: "",
