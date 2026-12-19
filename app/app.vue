@@ -5,7 +5,7 @@
   />
 
   <div
-    class="pt-40 pb-10 text-white flex items-center flex-col gap-4 font-[Quicksand] px-4"
+    class="pt-40 pb-10 text-white flex items-center flex-col gap-4 font-[Quicksand] px-4 select-none"
   >
     <span class="text-4xl">
       {{ useDateFormat(now, "DD.MM.YYYY") }}
@@ -27,7 +27,7 @@
     <button v-if="debug" @click="state = null">reset</button>
   </div>
 
-  <div class="grid grid-cols-2 gap-4 px-4 pb-20">
+  <div class="grid grid-cols-2 gap-4 px-4 pb-20 select-none">
     <Door
       v-for="(day, index) in days"
       :key="index"
